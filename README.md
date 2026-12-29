@@ -11,7 +11,7 @@ An open-source video studio for Windows, made by <strong>Oded Terner</strong>.</
 
 DRIFT receives video from compatible DJI digital FPV goggles, stabilizes it on a PC and sends a separate spectator view to a TV, browser or livestream. Keep recording the flight while the audience watches an instant replay. After landing, trim the best pass and export it as a new MP4.
 
-**[Windows downloads](https://github.com/gravity-ot/DRIFT/releases) · [Connection guide](docs/CONNECT.md) · [Full manual](START%20HERE.txt) · [Run from source](docs/BUILD.md) · [Report an issue](https://github.com/gravity-ot/DRIFT/issues/new/choose)**
+**[Windows downloads](https://github.com/gravity-ot/DRIFT/releases) · [DRIFT Wiki](https://github.com/gravity-ot/DRIFT/wiki) · [Connection guide](docs/CONNECT.md) · [Full manual](START%20HERE.txt) · [Run from source](docs/BUILD.md) · [Report an issue](https://github.com/gravity-ot/DRIFT/issues/new/choose)**
 
 ![DRIFT monitor with six studio modes, stabilization controls, recording and fullscreen output](docs/monitor.png)
 
