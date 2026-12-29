@@ -1,0 +1,30 @@
+﻿DRIFT 4.0     /     FPV Studio for Windows x64
+Made by Oded Terner
+
+Live monitoring, stabilization, recording and clip editing for DJI
+digital FPV systems with compatible goggles.
+
+1. Extract the ZIP. Open DRIFT-4.0-Setup.exe on Windows 10 or 11 x64.
+   Setup needs internet once for about 205 MB of verified dependencies.
+   Allow 650 MB of free space plus room for your recordings.
+2. Open DRIFT Studio 4. Pick Try demo or drop a video on the monitor.
+3. Select Connect goggles and choose the matching video source.
+
+DJI Goggles 3        DJI OTG or TinkerGlass Screen Cast (compatible mod).
+DJI FPV Goggles V2   Experimental USB with WinUSB on the video interface.
+
+Your air unit and firmware must support the selected output.
+DJI Goggles 2, Integra and N3 have no direct receiver in this build.
+For TinkerGlass, leave DJI OTG off. The mod is separate from DRIFT.
+The installer does not change your drivers or goggle firmware.
+
+Use Help for setup, controls and third-party notices. Local clips work
+offline after installation. Sharing, recording and microphone capture
+are off by default. Only enable network features on trusted networks.
+
+Spectator video is delayed. Always fly using your goggles.
+
+This is an independent public preview, unaffiliated with DJI or
+TinkerGlass. The installer is unsigned. Windows may display a warning.
+Only use a copy from a source you trust. Do not disable Windows security.
+The installer and camera hardware still need real-world Windows testing.

@@ -1,0 +1,522 @@
+﻿DRIFT 4.0    /    FPV Studio                                  Windows x64
+Made by Oded Terner
+========================================================================
+
+A live video studio for DJI digital FPV systems with compatible goggles.
+Monitor a flight, stabilize the spectator view, record an MP4, save
+replays and edit clips. Always fly using your goggles. All spectator
+displays can lag, freeze or disconnect.
+
+01  First run
+
+On Windows 10 or 11 x64, extract the ZIP and open DRIFT-4.0-Setup.exe.
+Setup downloads about 205 MB of version-pinned libraries from PyPI and
+checks each file before installing it. Allow 650 MB of free space.
+No separate Python setup, subscription or DRIFT account is required.
+Use Windows Installed apps to uninstall. Recordings stay in your folder.
+
+Open DRIFT Studio 4 on the desktop or Start menu. Choose Try demo for
+a moving test chart. Use Compare to see the original on the left and
+the processed picture on the right. Only the local monitor shows the
+comparison. Original bypasses processing at the selected size. A watermark
+stays visible if you enabled one. Stop feed brings back the home screen.
+Open clip or drop a local MP4, MOV, MKV, AVI or M4V onto the monitor.
+Local work requires no internet connection once installed.
+
+Pick a mode under Picture. Strong is the default. Smooth TV reduces the
+crop and the look-ahead. Direct turns off stabilization. Changing a mode
+replaces its filter settings. Use Save as under Picture profiles to keep
+a custom picture. Right-side controls scroll. Hover over icons for tips.
+On small displays, the controls wrap and the meter row may be hidden.
+
+Compatible live inputs
+----------------------
+DJI Goggles 3
+  Use DJI OTG or the optional TinkerGlass Screen Cast mod. See section 02.
+  Choose a connection supported by your firmware and aircraft mode.
+  The video source must first work inside the goggles.
+
+DJI FPV Goggles V2    /    Experimental
+  This model is distinct from DJI Goggles 2. Use a USB data cable, an
+  active video link and WinUSB already configured for the Vision / Bulk
+  Interface (Interface 3 / MI_03). Close other viewers. Choose Connect
+  goggles, then FPV Goggles V2 USB. This path has been tested with a
+  simulated device. Hardware support varies. DRIFT installs no drivers.
+  Do not replace the driver for the whole USB device or for storage.
+  If the required interface is missing, use Open clip instead.
+
+Direct input from DJI Goggles 2, Goggles Integra and Goggles N3 is not
+included. Pairing an aircraft alone does not ensure compatible USB video
+output. Lens presets explicitly named O3 apply only to matching cameras.
+No changes are made to flight controls, radio settings or goggle firmware.
+
+02  Get live video from DJI Goggles 3
+
+Confirm your camera feed appears inside the goggles. For bench testing,
+remove propellers and keep the air unit cooled with airflow.
+
+TinkerGlass Screen Cast    /    DJI OTG off
+
+Choose Connect goggles > TinkerGlass Screen Cast. DRIFT receives the beta Screen Cast
+protocol v5 used by TinkerGlass 0.4.0. You need that compatible mod
+running on your goggles. You start the switch on the goggles yourself.
+DJI OTG is a separate input. No adapter setup, ADB session,
+driver change, phone, subscription or companion player is used by DRIFT
+for Screen Cast. The normal DJI OTG status can show offline.
+
+USB data cable    /    recommended for the clean camera
+1    Leave DJI OTG off. Run the TinkerGlass mods in TinkerGlass USB mode.
+     Close the web viewer and any other app using the video interface.
+     Stop PC Display. Turn off the TinkerGlass Network mod.
+2    Connect a data cable to your Windows PC. USB-A on the PC is fine.
+     Choose Screen Cast > USB data cable > Drone camera in DRIFT.
+3    On the goggles, open More → tinkerglass → Mods → Screen Cast.
+     Turn on Screen Cast. Click Connect in DRIFT within 30 seconds.
+     Stop feed closes the viewer. Start the switch again to reconnect.
+
+Wi-Fi    /    independent of the Windows USB video interface
+1    Disable DJI Wi-Fi sharing. Go to More → tinkerglass → Mods →
+     Network. Choose Hotspot or Join, then switch Network on. Use a
+     private network and change the default hotspot password. The
+     stream is unencrypted and has no viewer authentication.
+2    Put the PC on that network. Enable Screen Cast on the goggles
+     after Network is up. The bridge serves one viewer at a time.
+3    Select Screen Cast > Wi-Fi network. For Hotspot, use 192.168.4.1.
+     In Join mode use the IP address of the goggles on your network.
+     The usual TCP port is 47800. Pick the picture and click Connect.
+     If a TV is on your home Wi-Fi, use Join on the same network or
+     use HDMI from your PC. Turn off Screen Cast and Network when done.
+
+Which picture?
+Drone camera receives separate raw camera frames without the OSD.
+The O3 typically supplies 720 × 540 at up to 30 fps over USB and
+360 × 270 over Wi-Fi. The raw picture may be 4:3. DRIFT keeps that
+shape. H.264 Liveview generally supplies 1920 × 1080 with overlays
+on either connection. New firmware and source modes can vary. Select
+Enhance > 1080p for a full-HD working size with a 1080p feed. The
+wireless TV output size is selected separately in Output. Check Delays
+for the actual input size, conversion time and bridge drops. Do not
+use an enlarged picture as evidence that the source has more detail.
+
+Compatibility
+https://tinkerglass.org/mods/
+https://github.com/tinkerglass-org/tinkerglass/tree/v0.4.0/mods/screencast
+The cable receiver expects the v0.4 dedicated video interface and the
+Windows WinUSB driver already in place. If the video interface is absent,
+try Wi-Fi. DRIFT does not install mods, launch PC Display or change your
+goggles. Retest after any mod or firmware update.
+
+Alternate input    /    DJI OTG only
+These steps do not apply to Screen Cast.
+• If OTG is greyed out, turn off TinkerGlass automatic startup and restart
+  the goggles. Stop PC Display and Screen Cast. Close
+  other receivers, DJI Assistant and any browser tab using the goggles.
+  Only this older input requires DJI LiveView sharing over USB.
+• For a linked O3, try Settings > Camera > Advanced Camera Settings >
+  Camera View Recording OFF for clean output. This also changes goggles
+  recordings. Confirm your pilot display still shows the information
+  you need. Drift cannot erase text already burned into the shared feed.
+• Connect the goggles to the PC with a USB-C to USB-A data cable.
+  Settings > About > OTG Wired Connection to Computer > On.
+  Pull the 5D button toward you and enable Share Liveview to Mobile
+  Device via Wi-Fi. Leave your PC on its usual network. The USB link
+  carries the feed. Settings can vary by firmware.
+• Choose Connect goggles > DJI OTG. Drift checks the Goggles 3 USB adapter using
+  Windows directly. You can also use System > USB setup to check it separately.
+  If prompted, review the adapter name. Confirm only for your DJI USB
+  adapter and approve the Windows prompt for netsh.exe. Keep the USB
+  connected throughout. 
+  The address change uses the active configuration until Windows restarts.
+  You may need to repeat setup after a restart. The program changes no
+  drivers, firmware, firewall or PowerShell policies.
+
+03  HDMI, instant replay and recording
+
+Connect the TV directly by HDMI. Use Win + P > Extend. Choose the TV
+display, then Fullscreen or F11. Press Esc or double-click the output to
+exit fullscreen. Your TV never shows the dashboard.
+
+Record saves a processed MP4 under Videos/Drift. Click it again to
+finalize the file. Output > Save to selects the folder for the next
+recording. Output > Open folder opens it. Recording follows the live
+picture even while you show a replay or a standby card. Close the app
+normally to protect the last recording.
+
+Arm replay first. Pick 5, 10, 15 or 30 seconds and press Replay. Press Go live to cut back.
+New feeds start an empty buffer. Replay uses up to 1280 x 720 JPEGs,
+up to 60 fps and a 160 MiB rolling limit. During playback
+the selected frames also stay in memory while the buffer refills.
+Fast or highly detailed sequences can shorten the available replay.
+Saved replays use the closest common rate to the captured cadence.
+Slow motion stretches the frames you have. At half speed a 30 fps source
+contains 15 new pictures per second. Try 1× when checking for judder.
+System > Keep a 30-second replay buffer turns the feature on or off.
+
+A missing video feed shows a standby card after about one second.
+Turn on Standby manually if the goggles still send menus or repeat the
+same picture while disconnected. Drift cannot detect radio loss from
+a continuing stream. Standby does not stop recording or clear the buffer.
+Use Stop feed to end live capture. USB reconnect can save a new recording
+segment if recording was active when the receiver disconnected.
+
+04  Wireless TV and webcam
+
+Output > Wireless TV
+Choose the computer address for the same home network as your TV.
+Select 720p or 1080p and press Start TV link. Manually open the complete
+URL in a compatible TV browser or scan the QR code with a phone on that
+network. Click Fullscreen on the viewer. No internet upload is required.
+The viewer tries H.264 with Media Source Extensions and falls back to
+JPEG if unsupported. Select Compatibility on the TV to use JPEG manually.
+The link is a web page. It requires no Chromecast or AirPlay pairing.
+If Windows prompts for local network access, use only a trusted private
+network. Never open a router port. The random link grants access to
+anyone who has it on that network. HTTP video is unencrypted. Stop TV
+link closes it and expires the URL. The app leaves your firewall alone.
+USB, HDMI and recording also work with networking turned off.
+HDMI avoids network encoding and browser buffers. Wireless targets 30 fps
+and encodes only while a client is connected. H.264 uses one shared
+encoder for all H.264 viewers. Open the link generated by this session.
+The JPEG fallback uses more bandwidth on detailed scenes.
+
+Open Delays to check each stage. The file frame rate describes the source.
+Input counts frames sent for processing after clip rate selection.
+OUT FPS counts new pictures painted in fullscreen, or in the preview
+when fullscreen is off. The first sample and hidden windows use the
+scheduled rate. The numbers measure delivery and can include pictures
+already duplicated by the camera or screen capture.
+Fresh TV fps counts new pictures accepted by the network
+encoder. Encoded fps can include repeats. Neither is a measurement of
+the TV panel. A 10 fps source cannot supply 30 distinct frames per second.
+Check processor load if output stays below the selected file target.
+For lower input fps on a local clip, try toggling System > Try hardware
+clip decoding, then reopen the file. DRIFT tries D3D11VA on Windows and
+can fall back to parallel software decoding. USB reception is separate.
+OpenCL picture processing is opt-in. Drivers vary in speed.
+
+Output > Virtual camera
+Optional. On Windows, install the free OBS Studio virtual camera driver
+through the standard OBS Studio installer (https://obsproject.com).
+Leave OBS's Start Virtual Camera button off. Enable Virtual camera in
+Drift and choose OBS Virtual Camera as the input in Discord or another
+app. Unity Capture is another supported driver. The actual device name
+appears under the button. Only one app can feed a given virtual camera.
+The webcam uses 16:9 at 30 fps with padding for other aspect ratios.
+Stop TV link and the camera before changing their shared quality.
+Drift installs no drivers. OBS is unnecessary for TV or recordings.
+
+05  Picture controls
+
+Balanced     General flying and initial setup.
+Freestyle    Faster response with less smoothing and no horizon hold.
+Cinematic    More smoothing and zoom allowance with warm colour.
+Live events  Moderate horizon correction and a neutral look.
+Save as stores a custom picture profile, including your lens and LUT
+paths. Reapply it from the Picture menu. System manages saved profiles.
+Moving a referenced file means you need to load it again.
+
+Follow fast movements reduces smoothing during fast turns.
+Dynamic zoom crops only as much as needed and relaxes after movement.
+Turn it off for a fixed crop. Zero zoom disables motion correction.
+Horizon leveling estimates roll from frame motion and long visible
+lines. Recenter (Ctrl + H) when level. Reduce leveling in forests or
+on tilted courses. Snow, sky, blur and rolls can confuse visual tracking.
+This is image processing, without camera gyro data or DJI RockSteady.
+Use light noise reduction for grain. It can be expensive. Sharpening can
+emphasize compression, so start low. Choose one of five colour looks or
+import a standard RGB 3D .cube LUT (size 2–65, domain 0–1).
+
+Output > Identity controls the standby card and optional watermark.
+Enter a short name using ASCII characters or load a transparent PNG.
+The standby card uses DRIFT until you add your own name or logo. Choose the corner and opacity. Watermarks are off
+initially and become part of recordings and buffered replay when on.
+
+06  Lens calibration
+
+O3 Normal, Wide and Ultra are starting approximations. The Avata O3
+reference uses a community 16:9 profile from different hardware.
+Correction starts off. Compare the edges of straight objects.
+Import JSON supports single OpenCV fisheye profiles with four distortion
+coefficients, including compatible Gyroflow files. Keep the same FOV and
+aspect ratio. A mismatched aspect ratio skips a measured profile.
+
+For your own profile, use an unprocessed recording of the transmitted
+feed. Print Checkerboard.html flat at actual proportions or display it
+on a second screen. The full white border and 10 x 7 squares must show.
+Remove the props and keep the air unit cool. With Original on, watermark off
+and OSD off, slowly point the camera at the board for about 20 seconds.
+Show the whole board in the centre and near the edges, with varied tilt,
+distance and rotation. Pause briefly at each of 12–20 positions. Keep
+the board flat. Do not fly to collect a calibration clip.
+
+Stop recording, choose Picture > Calibrate > Choose clip and select the
+MP4. Drift scans roughly the first 38 seconds. Select Calibrate again to
+cancel. On success the JSON profile is saved in your local app data
+folder and selected at full correction. Turn Original off and compare.
+A low fit error is useful but does not guarantee a good match. Repeat
+with better coverage if the edges bend. Keep separate profiles for each
+FOV and aspect ratio, and save them under different names.
+
+07  System and performance
+
+Automatic USB detection is read-only. System > Start when goggles are
+ready is optional. An unconfigured adapter still needs System > USB setup.
+Reconnect DJI OTG after signal loss retries a configured adapter. A USB reset
+may require setup again. DJI OTG needs the normal DJI USB link.
+The software does not change the goggles' transmission bitrate.
+
+LINK RATE    Received Mbps including headers, sampled each second.
+OUTPUT FPS   Fullscreen or preview paint rate, independent of TV refresh.
+PROCESS      Live decoded-to-processed delay or local file filter time.
+             Excludes radio, USB decoding, broadcast and TV delay.
+CORRECTION   Estimated percentage of stabilization crop range in use.
+CPU          Total system utilization.
+GPU          Busiest Windows GPU engine across apps, when available.
+A dash means a value is unavailable. OpenCL accelerates supported image
+operations only. The driver can fall back to CPU for individual filters.
+Tracking and LUTs use the CPU. If the GPU is slower, disable
+Prefer OpenCL filters. For dropped frames, try reducing noise reduction,
+disabling the replay buffer or switching off wireless streaming.
+
+08  Shortcuts
+
+F11           TV fullscreen        Esc           Leave fullscreen
+Ctrl + R      Record               Ctrl + Space  Replay / return live
+Ctrl + H      Recenter horizon     Ctrl + S      Save last 30 seconds
+Ctrl + E      Editor               Ctrl + B      Standby
+Ctrl + 1      Drone                Ctrl + 2      Camera B
+Ctrl + I      Intro
+System > Customize shortcuts lets you reassign or clear these defaults.
+Esc or double-click also closes the separate programme window.
+Use Pop out for a resizable picture. System also has a light theme.
+
+09   Troubleshooting
+Screen Cast not connecting? Check that the camera is linked. Close other
+viewers, stop PC Display and restart the Screen Cast switch. A cable
+session requires TinkerGlass Network off. A Wi-Fi session requires it on
+before Screen Cast. A disconnected cast requires a new Connect.
+Use another data cable or try Wi-Fi if the USB interface is unavailable.
+
+DJI OTG only    /    Check OTG and sharing, then restart the feed.
+If blank with Camera View Recording off, enable it and retry. Overlays
+may return. Keep flight-critical indicators enabled in the goggles.
+If the adapter check fails, try another data cable or USB port.
+Manual option if the address check fails (these changes may persist)
+In Device Manager verify the goggles network device uses Remote NDIS.
+If missing, turn on OTG, reconnect, and check Windows Update for the
+device driver. A different driver assigned by a mod can prevent detection.
+Do not replace drivers blindly. The app checks for the standard Goggles 3
+USB network device (2CA3:0020, interface 00). If your device exposes a
+different interface, manual IP assignment alone will not fix detection.
+Win+R > ncpa.cpl > DJI USB network adapter ONLY > Properties > Internet
+Protocol Version 4. Use 192.168.60.1, mask 255.255.255.0, no gateway
+or DNS. Do not change Wi-Fi or your normal Ethernet adapter. If you
+cannot identify the device, stop. To restore, reapply its previous IPv4
+settings. Do not disable Windows security or firewall.
+If another device uses the same subnet, disconnect it before starting.
+Windows N editions may need Microsoft's Media Feature Pack if cv2 fails
+to load. For missing files, close DRIFT and rerun Setup.
+
+
+10  Recording and replays
+
+Record > Auto record on first live video starts off. When enabled, each
+new goggles session starts recording on the first processed frame. You
+can stop it manually for that connection. Demo and local playback never
+trigger auto recording. System > Start when goggles are ready is a
+separate control. If the receiver reconnects while recording, DRIFT
+starts a new file. Stop feed to end a session.
+
+Choose H.264 for compatibility or H.265 for HEVC-capable players. Choose
+a target frame rate and a bitrate per file. Auto tests NVIDIA NVENC,
+Intel Quick Sync and AMD AMF before falling back to CPU. The selected
+hardware must support the requested dimensions and codec. If driver
+initialization fails, switch to CPU H.264. The actual encoder appears in
+Recording. The remaining time is an estimate at the selected bitrate.
+Recording stops below roughly 150 MB free, so allow extra space.
+
+Also save original picture writes a second MP4 from the decoded input
+before processing, framing and watermark. It is re-encoded at the chosen
+rate. The air unit's onboard recording remains separate. Files can differ
+by a few frames, particularly with look-ahead. Both files follow the main
+source through camera changes, standby and replays. Frame rate is held by
+dropping or repeating frames as needed. The first frame sets file size.
+Set orientation and AI before you press Record. Use folders by date
+creates YYYY-MM-DD subfolders. Wait for the saved message after stopping.
+
+Record > Find devices lists usable microphones. Choose one or use
+the default, then Enable mic before recording or streaming. The level
+meter should move. The input needs a compatible 48 kHz mode. Choose
+another device if it cannot open. Stop mic silences active recordings.
+An enabled microphone supplies local recordings, saved replays and the
+stream. The shared flight video alone has no mic sound. Monitor and
+TV outputs are video only. No audio is routed to speakers during flight.
+
+Select 1×, 0.75×, 0.5× or 0.25× beside Replay. Replay speed affects
+spectator playback. Save 30 s writes as much of the rolling buffer as
+is available at normal speed, without the replay label. You can choose
+the exact speed for the saved clip in Editor. With replay armed, press Ctrl + S even if
+you never started a recording. Recording the full flight retains more
+detail than the compressed rolling buffer.
+
+11  Editor    /    Saved clips and replays
+
+Click Clip editor or press Ctrl + E. Choose a completed video from the list,
+use Browse, or click Last replay to save and open the current buffer.
+The list includes recent MP4s in your selected folder and subfolders.
+Click the timeline to seek or drag either mint edge to trim. The white
+line marks the playhead. Set in and Set out or the time boxes give
+precise control. Use the frame buttons for fine adjustments.
+Play or Space previews speed and volume over the selected range. Reset
+trim restores the full range. The duration shown includes the speed change.
+
+• Volume 0–200% changes existing sound. At 0% the export omits the
+  audio track. Clips without audio display No audio.
+• Speed 0.25–4× uses pitch-preserving audio tempo adjustment.
+  Slower motion repeats frames when the source has too few frames.
+• Centre crop to 9:16 makes a vertical export. Review the framing first.
+• Editor AI operates independently. Restore keeps the cropped dimensions.
+  Fast uses a learned residual model. Detail uses FSRCNN-small. These double
+  each dimension for inputs up to 1080p, with Restore used on larger clips.
+  A 3840 × 2160 input stays at that resolution with neural restoration.
+  Preview AI on this frame measures one frame and shows its output size.
+  Play previews without AI to keep playback responsive. The full export
+  applies AI to every output frame and reports average AI milliseconds.
+• Export new MP4 uses the codec, encoder preference and bitrate under
+  Recording. Pick a new filename. The source is never overwritten.
+  Use Cancel export to stop. A cancelled export removes its temporary file.
+
+Editor changes add 0 ms of live buffering. Exports share your CPU and GPU
+with live video, so export after landing for the most consistent live fps.
+
+12  Enhance and Delays
+
+Strong is the default. It uses 100% smoothing, 1.32× fixed zoom, a 720p
+processing ceiling and 240 ms of requested look-ahead. It smooths rotation
+and translation across future frames and a longer damped camera path.
+Roll changes during banks are intentional. A permanent horizontal horizon
+is not guaranteed. Fixed zoom trades field of view for correction room.
+Picture displays the applied shift in pixels and rotation in degrees.
+Crop limit means there is little room left on at least one edge.
+Low detail means there were too few reliable features in that frame.
+Try Compare. The left side is the input and the right side is processed.
+Select Strong to re-enable the full preset after Direct.
+
+Smooth TV uses 90% smoothing, 1.23× zoom and 150 ms of look-ahead.
+Live pacing targets 30 fps with about 67 ms of extra reserve.
+The separate TV browser starts with about 200 ms buffered, and adjusts
+its playback speed gently if the network drifts. Actual wait varies.
+Use HDMI to skip the wireless encoder, network and browser delays.
+
+Enhance > Frame pacing
+Local clips are decoded ahead in a bounded queue. Playback follows the
+file timestamps instead of the moment each filter finishes. If the PC
+falls too far behind, the clock slows instead of dumping a burst of
+frames. The 30 fps clip limit selects 30 for 60 fps files, 29.97 for
+59.94 and 25 for 50. The 60 fps limit is for fast PCs and displays.
+Select it before opening the file. It does not affect offline editor
+exports. The live pacing switch applies to live input and the demo only.
+Disable it for minimum live delay or to feed a 50 or 60 fps recording.
+For fastest response use Performance, or Direct without stabilization.
+
+Delays shows the median and worst gaps between paints of the recent
+preview or fullscreen frames. 30 fps corresponds to about 33.3 ms per
+frame. Late slots count missed presentation deadlines over half a frame
+during this session. Presentation wait is the time from completed filters
+to handoff for display. A file can wait in memory while the PC works
+ahead. This is separate from the live USB delay.
+
+If a 4K clip keeps stalling, stop the feed, select Prepare smooth copy
+under Enhance, then pick the original file. DRIFT creates an H.264 MP4
+in your recordings folder and plays it if idle. The file is limited to
+720p and 30 fps, preserves an available audio track and uses no effects.
+The original file is unchanged. You can cancel during preparation.
+It cannot fix jumps or repeats already encoded in a recording.
+
+Stabilization
+The tracker follows sustained movement and compensates shorter vibration.
+A fixed crop reduces visible changes of scale. Switch to dynamic zoom to
+vary framing. The tracker uses image features and can lose lock during
+fast flips, in low texture, or when a moving object fills the picture.
+It cannot correct every rolling-shutter distortion or undo motion blur.
+
+Direct bypasses the filters. Performance starts at a 720p processing limit.
+Broadcast requests 150 ms of look-ahead. Cinematic requests 280 ms.
+Enhance > Look-ahead controls a 0–500 ms target. It needs smoothing and zoom.
+The buffer is limited to 265 MiB and whole frames. Actual delay can vary.
+Look-ahead and normal stabilization now share one motion estimate.
+
+Enhance > Processing size
+Auto uses up to 1080p locally and the selected 720p or 1080p output limit
+for TV sharing, webcam and RTMP. The resize happens before heavy effects.
+The smaller the working picture, the faster processing can be. Native
+keeps all input pixels. The processed recording uses the working picture
+after effects. Choose the size before recording. Original backup captures
+source dimensions independently. Editor exports use the saved file.
+
+Enhance > Live AI
+Auto uses Restore at the network output limit and Fast for smaller inputs.
+Restore is a native-size neural filter trained on soft and compressed
+samples. Fast is a 2× neural enlarger with adjustable edge detail. Detail
+runs a larger FSRCNN model and is best used offline. If the input exceeds
+1080p, DRIFT switches to Restore to avoid generating 8K from a 4K image.
+Use Inspect AI detail to compare the same centre crop on the same frame.
+Reduce Detail strength if the picture looks grainy or shows edge halos.
+The predicted detail can be inaccurate. No fixed frame rate is guaranteed.
+Auto optimize is optional. Above 33 ms of processing time it can disable
+one expensive effect at a time. It does not change the source file.
+
+Auto exposure smooths brightness changes. Auto white balance estimates
+colour casts. Deblocking softens compression artifacts and may soften
+detail. Motion blur blends adjacent frames. Auto crop dark props looks
+for dark obstructions at the corners. It can crop shadows or miss a
+propeller. Motion crop follows changing areas for a vertical frame.
+Use Compare to inspect each change before a flight.
+
+Delays shows processing time in milliseconds on this PC. Estimate filter
+costs runs a separate sample using the current input or a 720p test image.
+It reports the median of several runs with sample settings, without
+changing your live picture. This brief test itself uses CPU and GPU.
+Use Copy stats for a text summary. The live table shows enabled passes.
+An inactive stage costs 0 ms. A dash means no measurements yet.
+Live decoded-to-processed timing includes processing and the actual
+look-ahead. Clip processing reports work on an individual frame. The
+presentation queue is measured separately. Neither reading includes
+radio, USB decoding, drawing, or buffering in your browser or TV.
+Shared controls use one measured pass. The output worker times describe
+local work or submission to encoders. Do not sum these into live latency.
+
+13  Broadcast
+
+Find devices, choose a webcam, press Start camera and wait for Ready.
+Drone or Camera B switches the spectator programme. Intro shows the name
+or logo from Output for three seconds, then returns to the chosen source.
+Cut or 250/500/1000 ms fades control transition duration. They add no
+fixed buffer. Stop camera releases the device. No camera or microphone
+is started automatically.
+
+Phone remote uses the private address selected in Output. Start remote
+and scan the QR code on the same trusted home Wi-Fi. The link is a private
+control token. Keep it off camera. Local HTTP is unencrypted. Anyone with
+the link on the network can control recording and playback. Stop remote
+invalidates it. The remote cannot start a public stream, microphone or
+camera. The remote link is separate from the TV viewing link.
+
+Set up live stream opens a confirmation dialog. Choose YouTube, Twitch or
+custom RTMP(S), confirm the server provided by your platform and enter
+the separate stream key. The sender uses H.264/AAC, 30 fps and the Output
+limit at 4500 kbps for 720p or 6000 kbps for 1080p. Select portrait before
+starting for a vertical stream. The active microphone stays live during
+replay. Without a mic the sender supplies silence. Check the destination
+dashboard to confirm reception and visibility. Stop stream when done.
+
+No account or key is stored in preferences. While sending, the URL and key
+are visible to local tools that can inspect process command lines. Prefer
+RTMPS when available. Plain RTMP is unencrypted. Do not share credentials.
+
+Independent software. No affiliation with DJI or TinkerGlass.
+See licenses/NOTICE.txt for credits and third-party terms.
+Preferences use DriftFPV/Studio40, separate from previous versions.
+This public build was checked with test clips and simulated feeds.
+Verify your Windows installation, display and driver compatibility before
+relying on DRIFT at an event. No end-to-end hardware test is claimed.
